@@ -49,6 +49,10 @@ afterEvaluate {
         }
         repositories {
             maven {
+                name = "Pages"
+                url = uri(project.findProperty("sweepMavenRepo") ?: layout.buildDirectory.dir("maven-repository").get().asFile)
+            }
+            maven {
                 name = "GitHubPackages"
                 url = uri("https://maven.pkg.github.com/FTC-21430/SWEEPDevelopment")
                 credentials {

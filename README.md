@@ -42,23 +42,16 @@ example to hardware.
 
 **Using the published artifact**
 
-The Maven coordinates are `com.broombots.sweep:sweep-core:0.9.1-beta`, hosted
-in GitHub Packages at
-`https://maven.pkg.github.com/FTC-21430/SWEEPDevelopment`. Add that Maven
-repository to your Gradle repositories and the dependency to the robot module.
-GitHub Packages requires authentication; provide `gpr.user` and `gpr.key`
-through local Gradle properties or environment variables, never commit a token.
-For example, in a Groovy Gradle project:
+Once the Pages publishing workflow has been deployed, the Maven coordinates
+`com.broombots.sweep:sweep-core:0.9.1-beta` can be downloaded without a token.
+Add the Maven repository to your Gradle repositories and the dependency to the
+robot module. For example, in a Groovy Gradle project:
 
 ```groovy
 allprojects {
     repositories {
         maven {
-            url = uri("https://maven.pkg.github.com/FTC-21430/SWEEPDevelopment")
-            credentials {
-                username = findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
-                password = findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
-            }
+            url = uri("https://ftc-21430.github.io/SWEEPDevelopment/")
         }
     }
 }
@@ -67,6 +60,13 @@ dependencies {
     implementation "com.broombots.sweep:sweep-core:0.9.1-beta"
 }
 ```
+
+To publish, set the repository's Pages source to **GitHub Actions**, then run
+the **Publish SWEEP core to Pages** workflow from the desired commit. The
+workflow retains previously published versions on the `gh-pages` branch. Change
+the version in `SWEEP-core/build.gradle` before publishing a new release so
+existing dependency versions are not overwritten. The separate GitHub Packages
+workflow remains available, but GitHub Packages downloads require a token.
 
 The checked-in FTC project instead uses `implementation project(':SWEEP-core')`,
 so it can be built directly from this repository without resolving the published
