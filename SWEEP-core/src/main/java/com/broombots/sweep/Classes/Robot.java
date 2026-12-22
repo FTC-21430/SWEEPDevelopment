@@ -149,4 +149,7 @@ public abstract class Robot {
         interruptAllActions();
         runAction(action);
     }
+    public ArrayList<Action> getActiveActions(){
+        return activeActions;
+    }
 }
