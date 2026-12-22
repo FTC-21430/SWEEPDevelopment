@@ -131,4 +131,22 @@ public abstract class Robot {
         action.execute();
         activeActions.add(action);
     }
+
+    /**
+     * Interrupts all active actions
+     */
+    public void interruptAllActions(){
+        for (Action action : activeActions){
+            interruptAction(action);
+        }
+    }
+
+    /**
+     * Interrupts all active actions and then runs a new action to replace them
+     * @param action
+     */
+    public void interruptActionsWith(Action action){
+        interruptAllActions();
+        runAction(action);
+    }
 }
